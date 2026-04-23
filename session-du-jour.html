@@ -66,36 +66,40 @@
           </label>
           <label>
             Fatigue ressentie
-            <select name="fatigue">
-              <option value="low">Faible</option>
-              <option value="medium" selected>Moyenne</option>
-              <option value="high">Élevée</option>
-            </select>
+            <div class="seg-control" role="group" aria-label="Fatigue ressentie" data-name="fatigue">
+              <button type="button" data-value="low">Faible</button>
+              <button type="button" data-value="medium" class="active">Moyenne</button>
+              <button type="button" data-value="high">Élevée</button>
+            </div>
+            <input type="hidden" name="fatigue" value="medium">
           </label>
           <label>
-            Jambes
-            <select name="legs">
-              <option value="fresh">Fraîches</option>
-              <option value="normal" selected>Normales</option>
-              <option value="heavy">Lourdes</option>
-            </select>
+            État des jambes
+            <div class="seg-control" role="group" aria-label="État des jambes" data-name="legs">
+              <button type="button" data-value="fresh">Fraîches</button>
+              <button type="button" data-value="normal" class="active">Normales</button>
+              <button type="button" data-value="heavy">Lourdes</button>
+            </div>
+            <input type="hidden" name="legs" value="normal">
           </label>
-          <label>
-            Météo / terrain
-            <select name="terrain">
-              <option value="road">Route roulante</option>
-              <option value="mixed">Mixte / vent</option>
-              <option value="indoor">Intérieur / home trainer</option>
-            </select>
+          <label class="full-span">
+            Terrain / conditions
+            <div class="seg-control" role="group" aria-label="Terrain" data-name="terrain">
+              <button type="button" data-value="road" class="active">Route</button>
+              <button type="button" data-value="mixed">Mixte / vent</button>
+              <button type="button" data-value="indoor">Home trainer</button>
+            </div>
+            <input type="hidden" name="terrain" value="road">
           </label>
-          <label>
+          <label class="full-span">
             Priorité du moment
-            <select name="focus">
-              <option value="endurance" selected>Endurance</option>
-              <option value="tempo">Tempo</option>
-              <option value="recovery">Récupération</option>
-              <option value="strength">Force / vélocité</option>
-            </select>
+            <div class="seg-control" role="group" aria-label="Focus" data-name="focus">
+              <button type="button" data-value="endurance" class="active">Endurance</button>
+              <button type="button" data-value="tempo">Tempo</button>
+              <button type="button" data-value="recovery">Récupération</button>
+              <button type="button" data-value="strength">Force / vélocité</button>
+            </div>
+            <input type="hidden" name="focus" value="endurance">
           </label>
           <button type="submit" class="primary-btn">Générer ma séance</button>
         </form>
@@ -118,25 +122,66 @@
                 <button type="button" aria-label="5 étoiles">★</button>
               </div>
             </label>
+
             <label>
-              RPE ressenti
-              <select id="rpe-felt">
-                <option value="">— Non renseigné</option>
-                <option>1</option>
-                <option>2</option>
-                <option>3</option>
-                <option>4</option>
-                <option>5</option>
-                <option>6</option>
-                <option>7</option>
-                <option>8</option>
-                <option>9</option>
-                <option>10</option>
-              </select>
+              Effort perçu (RPE)
+              <div id="rpe-buttons" class="rpe-grid" role="group" aria-label="Effort perçu RPE 1 à 10">
+                <button type="button" data-rpe="1" title="Très facile">1</button>
+                <button type="button" data-rpe="2" title="Facile">2</button>
+                <button type="button" data-rpe="3" title="Modéré">3</button>
+                <button type="button" data-rpe="4" title="Confortable">4</button>
+                <button type="button" data-rpe="5" title="Soutenu">5</button>
+                <button type="button" data-rpe="6" title="Difficile">6</button>
+                <button type="button" data-rpe="7" title="Très difficile">7</button>
+                <button type="button" data-rpe="8" title="Intense">8</button>
+                <button type="button" data-rpe="9" title="Maximal">9</button>
+                <button type="button" data-rpe="10" title="Effort max">10</button>
+              </div>
+              <input type="hidden" id="rpe-felt" value="">
             </label>
+
+            <div class="full-width metrics-collapse-wrap">
+              <button type="button" id="metrics-toggle" class="collapse-toggle" aria-expanded="false" aria-controls="metrics-section">
+                <span class="chevron" aria-hidden="true">▶</span>
+                <span>Ajouter les données de la sortie (Polar, Garmin…)</span>
+              </button>
+              <div id="metrics-section" class="collapsible-content">
+                <div class="metrics-inner">
+                  <label>
+                    Distance (km)
+                    <input type="number" id="session-distance" min="0" step="0.1" placeholder="13.5" autocomplete="off">
+                  </label>
+                  <label>
+                    Calories (kcal)
+                    <input type="number" id="session-calories" min="0" step="1" placeholder="480" autocomplete="off">
+                  </label>
+                  <label>
+                    FC moy (bpm)
+                    <input type="number" id="session-hr-avg" min="0" max="250" step="1" placeholder="129" autocomplete="off">
+                  </label>
+                  <label>
+                    FC max (bpm)
+                    <input type="number" id="session-hr-max" min="0" max="250" step="1" placeholder="154" autocomplete="off">
+                  </label>
+                  <label>
+                    FC min (bpm)
+                    <input type="number" id="session-hr-min" min="0" max="250" step="1" placeholder="94" autocomplete="off">
+                  </label>
+                  <label>
+                    Vitesse moy (km/h)
+                    <input type="number" id="session-speed-avg" min="0" step="0.1" placeholder="16.8" autocomplete="off">
+                  </label>
+                  <label>
+                    Vitesse max (km/h)
+                    <input type="number" id="session-speed-max" min="0" step="0.1" placeholder="31.9" autocomplete="off">
+                  </label>
+                </div>
+              </div>
+            </div>
+
             <label class="full-width">
               Note libre
-              <input type="text" id="session-note" placeholder="Comment tu t'es senti, ce qui a bien marché…">
+              <input type="text" id="session-note" placeholder="Comment tu t'es senti, ce qui a bien marché…" maxlength="200" autocomplete="off">
             </label>
             <button type="button" id="save-session-btn" class="primary-btn">Enregistrer la séance</button>
           </div>
@@ -151,10 +196,13 @@
           </div>
           <div id="history-stats" class="history-stats"></div>
         </div>
+        <div id="history-filter" class="filter-bar"></div>
         <div id="session-history"></div>
       </section>
     </main>
   </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="app-nav.js"></script>
   <script src="session-log.js"></script>

@@ -1,7 +1,7 @@
 const sessionForm = document.querySelector('#session-builder');
 const sessionOutput = document.querySelector('#session-output');
 
-// Pré-sélectionne le jour courant dans le formulaire
+// Pré-sélectionne le jour courant
 if (sessionForm) {
   const days = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
   const todayName = days[new Date().getDay()];
@@ -135,6 +135,11 @@ function renderSession(event) {
     ? 'Prévois une boisson + 30 à 45 g de glucides par heure.'
     : 'Eau souvent suffisante, sauf si séance intense ou à jeun évité.';
 
+  sessionOutput.classList.remove('fresh');
+  // Force reflow to restart animation
+  void sessionOutput.offsetWidth;
+  sessionOutput.classList.add('fresh');
+
   sessionOutput.innerHTML = `
     <h3>${session.title}</h3>
     <p><strong>Objectif:</strong> ${session.objective}</p>
@@ -149,6 +154,7 @@ function renderSession(event) {
     </ul>
   `;
 
+  sessionOutput.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   showSaveWidget(values, session.title);
 }
 
@@ -156,37 +162,53 @@ if (sessionForm) {
   sessionForm.addEventListener('submit', renderSession);
 }
 
-// ─── Widget de notation ───────────────────────────────────────
-
-let pendingSessionData = null;
-let currentRating = 0;
-
-function showSaveWidget(formValues, sessionTitle) {
-  const widget = document.querySelector('#session-save');
-  if (!widget) return;
-
-  pendingSessionData = { ...formValues, type: sessionTitle };
-  currentRating = 0;
-  widget.classList.remove('hidden', 'saved');
-  setStarRating(0);
-
-  const rpeSelect = document.querySelector('#rpe-felt');
-  if (rpeSelect) rpeSelect.value = '';
-  const noteInput = document.querySelector('#session-note');
-  if (noteInput) noteInput.value = '';
-
-  widget.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-}
-
-function setStarRating(val) {
-  currentRating = val;
-  document.querySelectorAll('#star-rating button').forEach((btn, i) => {
-    btn.classList.toggle('active', i < val);
-    btn.classList.remove('hovered');
-  });
-}
+// ─── Segmented controls dans le formulaire ────────────────────
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Segmented controls (builder form)
+  document.querySelectorAll('.seg-control').forEach(control => {
+    control.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        control.querySelectorAll('button').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+        const hidden = document.querySelector(`input[name="${control.dataset.name}"]`);
+        if (hidden) hidden.value = btn.dataset.value;
+      });
+      btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false');
+    });
+  });
+
+  // RPE buttons
+  document.querySelectorAll('#rpe-buttons button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#rpe-buttons button').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+      const hidden = document.querySelector('#rpe-felt');
+      if (hidden) hidden.value = btn.dataset.rpe;
+    });
+    btn.setAttribute('aria-pressed', 'false');
+  });
+
+  // Collapsible metrics toggle
+  const metricsToggle = document.querySelector('#metrics-toggle');
+  const metricsSection = document.querySelector('#metrics-section');
+  if (metricsToggle && metricsSection) {
+    metricsToggle.addEventListener('click', () => {
+      const isOpen = metricsSection.classList.toggle('open');
+      metricsToggle.classList.toggle('open', isOpen);
+      metricsToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+  }
+
+  // Star rating
   document.querySelectorAll('#star-rating button').forEach((btn, i) => {
     btn.addEventListener('click', () => setStarRating(i + 1));
     btn.addEventListener('mouseenter', () => {
@@ -199,6 +221,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Save button
   const saveBtn = document.querySelector('#save-session-btn');
   if (!saveBtn) return;
 
@@ -214,25 +237,88 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const rpe  = document.querySelector('#rpe-felt')?.value || '';
     const note = document.querySelector('#session-note')?.value.trim() || '';
+    const numVal = id => { const v = document.querySelector(`#${id}`)?.value; return v !== '' && v != null ? Number(v) : null; };
 
     if (typeof saveSession === 'function') {
       saveSession({
         ...pendingSessionData,
         date: new Date().toISOString(),
         rating: currentRating,
-        rpe_felt: rpe ? Number(rpe) : null,
+        rpe_felt:  rpe ? Number(rpe) : null,
+        distance:  numVal('session-distance'),
+        calories:  numVal('session-calories'),
+        hr_avg:    numVal('session-hr-avg'),
+        hr_max:    numVal('session-hr-max'),
+        hr_min:    numVal('session-hr-min'),
+        speed_avg: numVal('session-speed-avg'),
+        speed_max: numVal('session-speed-max'),
         note,
       });
     }
 
     const widget = document.querySelector('#session-save');
     if (widget) widget.classList.add('saved');
-    saveBtn.textContent = '✓ Séance enregistrée';
+    saveBtn.textContent = '✓ Séance enregistrée !';
+    saveBtn.disabled = true;
 
     setTimeout(() => {
       if (widget) widget.classList.add('hidden');
       saveBtn.textContent = 'Enregistrer la séance';
+      saveBtn.disabled = false;
       pendingSessionData = null;
-    }, 2000);
+      document.querySelector('#session-history')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 1800);
   });
 });
+
+// ─── Widget de notation ───────────────────────────────────────
+
+let pendingSessionData = null;
+let currentRating = 0;
+
+function showSaveWidget(formValues, sessionTitle) {
+  const widget = document.querySelector('#session-save');
+  if (!widget) return;
+
+  pendingSessionData = { ...formValues, type: sessionTitle };
+  currentRating = 0;
+  widget.classList.remove('hidden', 'saved');
+  setStarRating(0);
+
+  // Reset RPE buttons
+  document.querySelectorAll('#rpe-buttons button').forEach(b => {
+    b.classList.remove('active');
+    b.setAttribute('aria-pressed', 'false');
+  });
+  const rpeFelt = document.querySelector('#rpe-felt');
+  if (rpeFelt) rpeFelt.value = '';
+
+  // Reset metrics inputs
+  ['session-distance','session-calories','session-hr-avg','session-hr-max','session-hr-min','session-speed-avg','session-speed-max'].forEach(id => {
+    const el = document.querySelector(`#${id}`);
+    if (el) el.value = '';
+  });
+
+  // Reset collapsible
+  const metricsSection = document.querySelector('#metrics-section');
+  const metricsToggle  = document.querySelector('#metrics-toggle');
+  if (metricsSection) metricsSection.classList.remove('open');
+  if (metricsToggle)  { metricsToggle.classList.remove('open'); metricsToggle.setAttribute('aria-expanded', 'false'); }
+
+  const noteInput = document.querySelector('#session-note');
+  if (noteInput) noteInput.value = '';
+
+  widget.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function setStarRating(val) {
+  currentRating = val;
+  document.querySelectorAll('#star-rating button').forEach((btn, i) => {
+    btn.classList.toggle('active', i < val);
+    btn.setAttribute('aria-pressed', i < val ? 'true' : 'false');
+    btn.classList.remove('hovered');
+  });
+}
+
+
+

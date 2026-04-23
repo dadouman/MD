@@ -1,4 +1,5 @@
 const STORAGE_KEY = 'rdlh-sessions';
+let historyFilter = 'all';
 
 function getSessions() {
   try {
@@ -6,6 +7,19 @@ function getSessions() {
   } catch {
     return [];
   }
+}
+
+function getFilteredSessions() {
+  const all = getSessions();
+  if (historyFilter === 'week') {
+    const cutoff = Date.now() - 7 * 24 * 3600 * 1000;
+    return all.filter(s => new Date(s.date).getTime() > cutoff);
+  }
+  if (historyFilter === 'month') {
+    const cutoff = Date.now() - 30 * 24 * 3600 * 1000;
+    return all.filter(s => new Date(s.date).getTime() > cutoff);
+  }
+  return all;
 }
 
 function saveSession(entry) {
@@ -16,9 +30,42 @@ function saveSession(entry) {
 }
 
 function deleteSession(id) {
-  const sessions = getSessions().filter(s => s.id !== id);
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions));
+  const sessions = getSessions();
+  const deleted = sessions.find(s => s.id === id);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions.filter(s => s.id !== id)));
   renderHistory();
+  showToast('Séance supprimée', () => {
+    const current = getSessions();
+    current.push(deleted);
+    current.sort((a, b) => b.id - a.id);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(current.slice(0, 200)));
+    renderHistory();
+  });
+}
+
+// ─── Toast ────────────────────────────────────────────────────
+
+let _toastTimer = null;
+let _toastUndoFn = null;
+
+function showToast(msg, undoFn = null) {
+  const toast = document.querySelector('#toast');
+  if (!toast) return;
+  clearTimeout(_toastTimer);
+  _toastUndoFn = undoFn;
+
+  toast.innerHTML = undoFn
+    ? `${msg} <button class="toast-undo" type="button">Annuler</button>`
+    : msg;
+  toast.classList.add('visible');
+
+  toast.querySelector('.toast-undo')?.addEventListener('click', () => {
+    toast.classList.remove('visible');
+    clearTimeout(_toastTimer);
+    if (_toastUndoFn) { _toastUndoFn(); _toastUndoFn = null; }
+  });
+
+  _toastTimer = setTimeout(() => { toast.classList.remove('visible'); _toastUndoFn = null; }, 4500);
 }
 
 // ─── Rendu ───────────────────────────────────────────────────
@@ -40,33 +87,82 @@ function formatDate(iso) {
   });
 }
 
+function relativeTime(iso) {
+  const diffMs   = Date.now() - new Date(iso).getTime();
+  const diffDays = Math.floor(diffMs / (24 * 3600 * 1000));
+  if (diffDays === 0) return 'Aujourd\'hui';
+  if (diffDays === 1) return 'Hier';
+  if (diffDays < 7)  return `Il y a ${diffDays} j.`;
+  return formatDate(iso);
+}
+
+function renderFilterBar(allCount) {
+  const bar = document.querySelector('#history-filter');
+  if (!bar) return;
+  const filters = [
+    { key: 'all',   label: `Tout (${allCount})` },
+    { key: 'week',  label: '7 derniers jours' },
+    { key: 'month', label: '30 derniers jours' },
+  ];
+  bar.innerHTML = filters.map(f =>
+    `<button type="button" class="filter-pill${historyFilter === f.key ? ' active' : ''}" data-filter="${f.key}">${f.label}</button>`
+  ).join('');
+  bar.querySelectorAll('.filter-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      historyFilter = btn.dataset.filter;
+      renderHistory();
+    });
+  });
+}
+
 function renderHistory() {
   const container = document.querySelector('#session-history');
   if (!container) return;
 
-  const sessions = getSessions();
-  const statsBar  = document.querySelector('#history-stats');
+  const allSessions      = getSessions();
+  const sessions         = getFilteredSessions();
+  const statsBar         = document.querySelector('#history-stats');
 
-  if (sessions.length === 0) {
+  renderFilterBar(allSessions.length);
+
+  if (allSessions.length === 0) {
     if (statsBar) statsBar.innerHTML = '';
-    container.innerHTML = '<p class="empty-state">Aucune séance enregistrée pour l\'instant.</p>';
+    container.innerHTML = `
+      <div class="empty-state">
+        <span class="empty-state-icon">🚴</span>
+        <p>Aucune séance enregistrée pour l'instant.<br>Génère ta première séance et note-la ici !</p>
+      </div>`;
     return;
   }
 
   if (statsBar) {
-    const avgRating   = (sessions.reduce((s, e) => s + (e.rating || 0), 0) / sessions.length).toFixed(1);
-    const avgDuration = Math.round(sessions.reduce((s, e) => s + (Number(e.duration) || 0), 0) / sessions.length);
-    const rpeEntries  = sessions.filter(e => e.rpe_felt != null);
+    const base     = allSessions;
+    const avgRating   = (base.reduce((s, e) => s + (e.rating || 0), 0) / base.length).toFixed(1);
+    const avgDuration = Math.round(base.reduce((s, e) => s + (Number(e.duration) || 0), 0) / base.length);
+    const rpeEntries  = base.filter(e => e.rpe_felt != null);
     const avgRpe      = rpeEntries.length
       ? (rpeEntries.reduce((s, e) => s + Number(e.rpe_felt), 0) / rpeEntries.length).toFixed(1)
       : '—';
+    const distEntries = base.filter(e => e.distance != null);
+    const totalDist   = distEntries.length
+      ? distEntries.reduce((s, e) => s + Number(e.distance), 0).toFixed(1)
+      : null;
+    const weekAgo   = Date.now() - 7 * 24 * 3600 * 1000;
+    const thisWeek  = base.filter(s => new Date(s.date).getTime() > weekAgo).length;
 
     statsBar.innerHTML = `
-      <span>${sessions.length} séance${sessions.length > 1 ? 's' : ''}</span>
+      <span>${base.length} séance${base.length > 1 ? 's' : ''}</span>
+      <span>${thisWeek} cette semaine</span>
       <span>Note moy. ${avgRating}/5</span>
       <span>Durée moy. ${avgDuration} min</span>
       <span>RPE moy. ${avgRpe}</span>
+      ${totalDist ? `<span>${totalDist} km total</span>` : ''}
     `;
+  }
+
+  if (sessions.length === 0) {
+    container.innerHTML = `<p class="empty-state" style="padding:20px 0">Aucune séance sur cette période.</p>`;
+    return;
   }
 
   container.innerHTML = sessions.map(s => `
@@ -74,7 +170,7 @@ function renderHistory() {
       <div class="log-header">
         <div class="log-title-block">
           <strong class="log-title">${s.type}</strong>
-          <span class="log-date">${formatDate(s.date)} · ${s.day} · ${s.duration} min</span>
+          <span class="log-date">${relativeTime(s.date)} · ${s.day} · ${s.duration} min</span>
         </div>
         <div class="log-rating-display">${renderStars(s.rating)}</div>
       </div>
@@ -85,6 +181,16 @@ function renderHistory() {
         ${s.terrain  ? `<span class="tag">${TERRAIN_LABELS[s.terrain]  || s.terrain}</span>` : ''}
         ${s.rpe_felt != null ? `<span class="tag tag-rpe">RPE ${s.rpe_felt}/10</span>` : ''}
       </div>
+      ${(s.distance != null || s.calories != null || s.hr_avg != null || s.speed_avg != null) ? `
+      <div class="log-metrics">
+        ${s.distance  != null ? `<span class="metric"><span class="metric-val">${s.distance} km</span><span class="metric-lbl">Distance</span></span>` : ''}
+        ${s.calories  != null ? `<span class="metric"><span class="metric-val">${s.calories} kcal</span><span class="metric-lbl">Calories</span></span>` : ''}
+        ${s.hr_avg    != null ? `<span class="metric"><span class="metric-val">${s.hr_avg} bpm</span><span class="metric-lbl">FC moy</span></span>` : ''}
+        ${s.hr_min    != null ? `<span class="metric"><span class="metric-val">${s.hr_min} bpm</span><span class="metric-lbl">FC min</span></span>` : ''}
+        ${s.hr_max    != null ? `<span class="metric"><span class="metric-val">${s.hr_max} bpm</span><span class="metric-lbl">FC max</span></span>` : ''}
+        ${s.speed_avg != null ? `<span class="metric"><span class="metric-val">${s.speed_avg} km/h</span><span class="metric-lbl">Vit. moy</span></span>` : ''}
+        ${s.speed_max != null ? `<span class="metric"><span class="metric-val">${s.speed_max} km/h</span><span class="metric-lbl">Vit. max</span></span>` : ''}
+      </div>` : ''}
       ${s.note ? `<p class="log-note">"${s.note}"</p>` : ''}
       <button class="log-delete ghost-btn" data-id="${s.id}" type="button">✕ Supprimer</button>
     </div>
