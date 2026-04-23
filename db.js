@@ -9,7 +9,7 @@
 
 const DB_CONFIG = {
   url: 'https://TON_PROJET.supabase.co',  // ← remplacer
-  key: 'TON_ANON_KEY'                     // ← remplacer
+  key: 'sb_publishable_14sIj8n6lYP13DOt4RYPBA_qfTTEy1H'                     // ← remplacer
 };
 
 let _client = null;
