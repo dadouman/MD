@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nutrition - Road to Lille-Hardelot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#d95d39">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Road L-H">
+  <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+  <nav class="app-nav"></nav>
+
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Carburant et hydratation</p>
+        <h1>Nutrition</h1>
+        <p class="lede">
+          Repères nutritionnels adaptés à ton profil (76 kg, 1m77) et à tes sorties.
+          Pas de régime strict, juste des principes pratiques pour progresser régulièrement.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel nutrition-panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Repères adaptés</p>
+            <h2>Approche nutritionnelle</h2>
+          </div>
+          <p class="section-note">Les chiffres sont des repères pratiques, pas une prescription médicale.</p>
+        </div>
+        <div class="nutrition-cards">
+          <div>
+            <h3>Au quotidien</h3>
+            <ul class="check-list compact">
+              <li>Protéines: environ 120 à 150 g/jour</li>
+              <li>Glucides: moduler selon charge, environ 3 à 6 g/kg/jour</li>
+              <li>Lipides: garder une base stable, sans descendre trop bas</li>
+              <li>Légumes, fruits, produits peu transformés en base</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Avant séance</h3>
+            <ul class="check-list compact">
+              <li>Si séance &lt; 1 h facile: pas besoin de stratégie lourde</li>
+              <li>Si séance intense ou sortie longue: 30 à 90 g de glucides avant selon délai</li>
+              <li>500 ml d'eau dans les 2 h précédentes</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Pendant</h3>
+            <ul class="check-list compact">
+              <li>&lt; 1 h facile: eau souvent suffisante</li>
+              <li>1 h à 2 h 30: viser 30 à 45 g glucides/h</li>
+              <li>&gt; 2 h 30: viser 50 à 70 g glucides/h si tolérance OK</li>
+              <li>Boire 500 à 750 ml/h selon chaleur</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Après</h3>
+            <ul class="check-list compact">
+              <li>20 à 35 g de protéines dans les 2 h</li>
+              <li>Recharge glucidique si grosse séance le lendemain</li>
+              <li>Pense au sodium si tu as beaucoup transpiré</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Outil</p>
+            <h2>Calculatrice de ravitaillement</h2>
+          </div>
+        </div>
+        <div class="fuel-calculator">
+          <label>
+            Durée prévue de la sortie
+            <input id="fuel-duration" type="range" min="30" max="360" step="15" value="120">
+            <span id="duration-display">120 min</span>
+          </label>
+          <div id="fuel-output" class="fuel-output"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app-nav.js"></script>
+  <script src="fuel.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(console.error);
+    }
+  </script>
+</body>
+</html>

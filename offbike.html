@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hors-vélo - Road to Lille-Hardelot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#d95d39">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Road L-H">
+  <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+  <nav class="app-nav"></nav>
+
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Renforcement et récupération</p>
+        <h1>Hors-vélo</h1>
+        <p class="lede">
+          Programmes de renforcement, mobilité et stratégie de récupération.
+          Deux séances simples mais régulières valent mieux qu'un gros bloc occasionnel.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel offbike-panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Stratégie</p>
+            <h2>Ce qui te fera vraiment progresser</h2>
+          </div>
+          <p class="section-note">Intègre 2 x 20 à 40 min par semaine pour améliorer ta puissance et ta stabilité.</p>
+        </div>
+        <div class="offbike-grid">
+          <div>
+            <h3>Renforcement 1</h3>
+            <p>30 à 40 min, plutôt en début de semaine.</p>
+            <ul class="check-list compact">
+              <li>Squat goblet ou poids du corps 3 x 8 à 10</li>
+              <li>Fentes arrière 3 x 8 par jambe</li>
+              <li>Soulevé de terre jambes tendues léger 3 x 10</li>
+              <li>Gainage planche 3 x 30 à 45 s</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Renforcement 2</h3>
+            <p>20 à 30 min, plutôt après une journée facile.</p>
+            <ul class="check-list compact">
+              <li>Hip thrust 3 x 10</li>
+              <li>Step-up 3 x 8 par jambe</li>
+              <li>Row élastique 3 x 12</li>
+              <li>Dead bug + side plank 3 séries</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Mobilité utile</h3>
+            <ul class="check-list compact">
+              <li>Chevilles, hanches, extension thoracique</li>
+              <li>5 à 10 min après séance ou le soir</li>
+              <li>Étirements doux, pas agressifs à froid</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Sommeil et récupération</h3>
+            <ul class="check-list compact">
+              <li>7 h 30 à 9 h quand possible</li>
+              <li>Heure de coucher stable</li>
+              <li>Réduis l'intensité si le sommeil décroche plusieurs jours</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app-nav.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(console.error);
+    }
+  </script>
+</body>
+</html>

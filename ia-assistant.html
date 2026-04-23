@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IA Assistant - Road to Lille-Hardelot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#d95d39">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Road L-H">
+  <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+  <nav class="app-nav"></nav>
+
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Coach IA au quotidien</p>
+        <h1>Assistant de sortie</h1>
+        <p class="lede">
+          Un prompt prêt à copier pour avoir un coach IA personnalisé et enrichi.
+          Intègre ton contexte du jour, puis demande une séance optimale selon ton état réel.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <article class="panel interactive-panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Prompt optimisé</p>
+            <h2>Assistant quotidien</h2>
+          </div>
+          <button id="copy-prompt" class="ghost-btn" type="button">Copier le prompt</button>
+        </div>
+        <textarea id="ai-prompt" spellcheck="false" class="prompt-box">Tu es mon coach cyclisme quotidien. Mon profil: 28 ans, 76 kg, 1m77, niveau débutant, vélo de cyclocross, objectif Lille-Hardelot l'an prochain. Je peux faire environ 1 heure de vélo par jour en semaine et davantage le week-end. Quand je te donne ma fatigue, mon sommeil, mon temps disponible, le terrain et le contenu de mes dernières séances, tu dois me proposer la meilleure séance du jour avec: 1) objectif de la séance, 2) échauffement détaillé, 3) bloc principal détaillé en minutes et en RPE, 4) retour au calme, 5) plan nutrition/hydratation pendant la séance, 6) conseil avant/après séance, 7) adaptation si jambes lourdes ou météo mauvaise. Tu restes prudent, tu privilégies la progression à long terme et tu m'empêches d'accumuler trop d'intensité.</textarea>
+        <div class="prompt-helper">
+          <label>
+            Variables à ajouter aujourd'hui
+            <input id="prompt-context" type="text" placeholder="Ex: 6h de sommeil, jambes lourdes, 45 min, vent fort">
+          </label>
+          <button id="enrich-prompt" class="secondary-btn" type="button">Ajouter le contexte</button>
+        </div>
+      </article>
+
+      <section class="panel">
+        <h2>Comment utiliser ce prompt</h2>
+        <ol class="check-list">
+          <li>Copie le prompt ci-dessus entièrement.</li>
+          <li>Ouvre ton assistant IA favori (ChatGPT, Claude, etc.).</li>
+          <li>Colle le prompt dans un nouveau chat.</li>
+          <li>Utilise le formulaire ci-dessus pour ajouter les variables du jour (sommeil, fatigue, temps, terrain).</li>
+          <li>Copie la version enrichie et demande au coach IA: "Avec ce contexte, quelle est la meilleure séance pour moi aujourd'hui?"</li>
+          <li>Reçois une séance entièrement structurée avec échauffement, blocs, nutrition et conseils.</li>
+        </ol>
+      </section>
+    </main>
+  </div>
+
+  <script src="app-nav.js"></script>
+  <script src="ia-prompt.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(console.error);
+    }
+  </script>
+</body>
+</html>

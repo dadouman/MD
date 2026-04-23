@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Road to Lille-Hardelot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#d95d39">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Road L-H">
+  <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+  <nav class="app-nav"></nav>
+
+  <div class="page-shell">
+    <main>
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Plateforme de préparation cyclisme</p>
+          <h1>Road to Lille-Hardelot</h1>
+          <p class="lede">
+            Une suite d'applications pour progresser en cyclisme avec un niveau débutant, un vélo de cyclocross,
+            et un objectif clair: arriver prêt pour performer sur Lille-Hardelot l'an prochain.
+          </p>
+        </div>
+        <aside class="hero-panel glass-card">
+          <h2>Ton profil</h2>
+          <div class="profile-grid">
+            <div><span>Âge</span><strong>28 ans</strong></div>
+            <div><span>Poids</span><strong>76 kg</strong></div>
+            <div><span>Taille</span><strong>1m77</strong></div>
+            <div><span>Matériel</span><strong>Cyclocross</strong></div>
+            <div><span>Budget</span><strong>500 EUR</strong></div>
+            <div><span>Dispo</span><strong>1 h/jour</strong></div>
+          </div>
+        </aside>
+      </header>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Tes outils</p>
+            <h2>6 applications spécialisées</h2>
+          </div>
+        </div>
+        <div class="apps-grid">
+          <a href="plan-annuel.html" class="app-card">
+            <div class="app-icon">📅</div>
+            <h3>Plan annuel</h3>
+            <p>Progression 12 mois structurée en 4 phases.</p>
+            <div class="card-meta">4 phases clés</div>
+          </a>
+          <a href="session-du-jour.html" class="app-card">
+            <div class="app-icon">🚴</div>
+            <h3>Séance du jour</h3>
+            <p>Générateur adapté à ta fatigue et ton temps.</p>
+            <div class="card-meta">Recommandations live</div>
+          </a>
+          <a href="nutrition.html" class="app-card">
+            <div class="app-icon">🥗</div>
+            <h3>Nutrition</h3>
+            <p>Repères et calculatrice de ravitaillement.</p>
+            <div class="card-meta">Pour chaque distance</div>
+          </a>
+          <a href="offbike.html" class="app-card">
+            <div class="app-icon">💪</div>
+            <h3>Hors-vélo</h3>
+            <p>Renforcement, mobilité et récupération.</p>
+            <div class="card-meta">2 x 20-40 min/sem</div>
+          </a>
+          <a href="ia-assistant.html" class="app-card">
+            <div class="app-icon">🤖</div>
+            <h3>IA assistant</h3>
+            <p>Prompt personnalisé pour un coach IA.</p>
+            <div class="card-meta">À enrichir au quotidien</div>
+          </a>
+          <a href="bonnes-pratiques.html" class="app-card">
+            <div class="app-icon">✅</div>
+            <h3>Bonnes pratiques</h3>
+            <p>Rituels, décisions rapides, astuces.</p>
+            <div class="card-meta">Guide décisionnel</div>
+          </a>
+        </div>
+      </section>
+
+      <section class="dashboard-two-col">
+        <article class="panel accent-panel">
+          <h2>Cap stratégique</h2>
+          <p>
+            L'objectif : empiler des semaines régulières, construire ton endurance, progresser sur les efforts longs.
+          </p>
+          <ul class="check-list">
+            <li>80 % endurance facile</li>
+            <li>2 blocs renforcement/semaine</li>
+            <li>1 sortie longue prioritaire</li>
+            <li>Cycles de 3 semaines + 1 allégée</li>
+          </ul>
+        </article>
+
+        <article class="panel budget-panel">
+          <h2>Budget équipement</h2>
+          <div class="budget-grid">
+            <div>
+              <strong>Capteur cardio</strong>
+              <span>50-80 EUR</span>
+            </div>
+            <div>
+              <strong>Pneus roulants</strong>
+              <span>70-120 EUR</span>
+            </div>
+            <div>
+              <strong>Cuissard</strong>
+              <span>70-120 EUR</span>
+            </div>
+            <div>
+              <strong>Éclairage</strong>
+              <span>40-80 EUR</span>
+            </div>
+            <div>
+              <strong>Home trainer</strong>
+              <span>100-200 EUR</span>
+            </div>
+            <div>
+              <strong>Kit entretien</strong>
+              <span>30-50 EUR</span>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="app-nav.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(console.error);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bonnes pratiques - Road to Lille-Hardelot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#d95d39">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Road L-H">
+  <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+  <nav class="app-nav"></nav>
+
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Guide pratique</p>
+        <h1>Bonnes pratiques</h1>
+        <p class="lede">
+          Rituels avant et après, prises de décision rapides pour adapter ta séance au jour le jour,
+          et astuces pour bien préparer Lille-Hardelot.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <section class="grid-two">
+        <article class="panel practice-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Rituels</p>
+              <h2>Avant et après une séance</h2>
+            </div>
+          </div>
+          <div class="dual-columns">
+            <div>
+              <h3>Avant</h3>
+              <ul class="check-list">
+                <li>Contrôle rapide du vélo: pneus, freins, transmission, lumière</li>
+                <li>Décide l'objectif de la séance avant de partir</li>
+                <li>Pars 10 à 15 min plus facile que ce que tu crois nécessaire</li>
+                <li>Prends boisson et ravitaillement dès que la séance dépasse 75 à 90 min</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Après</h3>
+              <ul class="check-list">
+                <li>Retour au calme 5 à 10 min</li>
+                <li>Note 3 choses: durée, RPE, état des jambes</li>
+                <li>Hydrate-toi puis mange utilement dans les 2 h</li>
+                <li>Nettoie et lubrifie la transmission si sortie humide</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel practice-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Décision rapide</p>
+              <h2>Construire à la volée</h2>
+            </div>
+          </div>
+          <ol class="decision-list">
+            <li>Commence par l'état du système: sommeil, fatigue, envie, douleurs.</li>
+            <li>Regarde le temps réel disponible, pas le temps idéal.</li>
+            <li>Choisis un seul objectif: endurance, qualité, récupération ou technique.</li>
+            <li>Si fatigue haute: tu enlèves l'intensité avant d'enlever le vélo.</li>
+            <li>Si météo mauvaise: remplace par home trainer, cadence, renforcement ou mobilité.</li>
+            <li>Ne place jamais deux grosses séances consécutives si tu débutes.</li>
+            <li>Si une séance saute, tu ne la rattrapes pas coûte que coûte.</li>
+          </ol>
+        </article>
+      </section>
+
+      <section class="panel">
+        <h2>Astuces pour Lille-Hardelot</h2>
+        <div class="grid-two">
+          <div>
+            <h3>En compétition</h3>
+            <ul class="check-list">
+              <li>Pars conservateur, ajuste en route</li>
+              <li>Reste proche de tes amis ou d'un groupe stable</li>
+              <li>Mange et bois avant d'avoir trop faim</li>
+              <li>Gère le moral autant que l'énergie physique</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Les jours précédents</h3>
+            <ul class="check-list">
+              <li>Réduis l'intensité dès 5 à 7 jours avant</li>
+              <li>Augmente légèrement les glucides</li>
+              <li>Prépare et teste tout le matériel</li>
+              <li>Dors bien, ne stresse pas</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app-nav.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(console.error);
+    }
+  </script>
+</body>
+</html>

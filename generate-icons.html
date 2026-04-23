@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Générer les icônes PWA</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 40px; background: #f4efe7; }
+    h1 { color: #d95d39; }
+    button { background: #d95d39; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-size: 16px; cursor: pointer; margin: 8px; }
+    button:hover { background: #8e3d24; }
+    .step { background: white; border-radius: 12px; padding: 20px; margin: 20px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    canvas { display: none; }
+  </style>
+</head>
+<body>
+  <h1>🚴 Générateur d'icônes PWA</h1>
+
+  <div class="step">
+    <h2>Étape 1 — Génère les icônes</h2>
+    <p>Clique sur chaque bouton pour télécharger le fichier PNG correspondant.</p>
+    <button onclick="generateIcon(192)">⬇ Télécharger icon-192.png</button>
+    <button onclick="generateIcon(512)">⬇ Télécharger icon-512.png</button>
+  </div>
+
+  <div class="step">
+    <h2>Étape 2 — Place les fichiers téléchargés</h2>
+    <p>Déplace les deux fichiers téléchargés <strong>à la racine</strong> de ton projet (même dossier que <code>index.html</code>).</p>
+    <pre style="background:#f0ebe3;padding:12px;border-radius:8px;">
+MD/
+├── icon-192.png  ← ici
+├── icon-512.png  ← ici
+├── index.html
+└── ...
+    </pre>
+  </div>
+
+  <canvas id="canvas"></canvas>
+
+  <script>
+    function generateIcon(size) {
+      const canvas = document.getElementById('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      // Fond orange accent
+      ctx.fillStyle = '#d95d39';
+      ctx.fillRect(0, 0, size, size);
+
+      // Cercle doux
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, size * 0.41, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      ctx.fill();
+
+      // Texte "LH"
+      const fontSize = Math.round(size * 0.35);
+      ctx.font = `bold ${fontSize}px Arial, sans-serif`;
+      ctx.fillStyle = 'white';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('LH', size / 2, size / 2 + fontSize * 0.05);
+
+      // Téléchargement
+      const link = document.createElement('a');
+      link.download = `icon-${size}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+  </script>
+</body>
+</html>

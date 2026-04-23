@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Séance du jour - Road to Lille-Hardelot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#d95d39">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Road L-H">
+  <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+  <nav class="app-nav"></nav>
+
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Outil au quotidien</p>
+        <h1>Séance du jour</h1>
+        <p class="lede">
+          Un générateur intelligent qui s'adapte à ta fatigue, ton temps disponible et l'état de tes jambes.
+          Choisis tes paramètres, reçois une recommandation structurée.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <article class="panel interactive-panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Construction</p>
+            <h2>Construis ta séance du jour</h2>
+          </div>
+          <p class="section-note">L'algorithme privilégie la régularité, pas l'ego.</p>
+        </div>
+
+        <form id="session-builder" class="builder-form">
+          <label>
+            Jour
+            <select name="day">
+              <option>Lundi</option>
+              <option>Mardi</option>
+              <option>Mercredi</option>
+              <option>Jeudi</option>
+              <option>Vendredi</option>
+              <option>Samedi</option>
+              <option>Dimanche</option>
+            </select>
+          </label>
+          <label>
+            Temps disponible
+            <select name="duration">
+              <option value="30">30 min</option>
+              <option value="45">45 min</option>
+              <option value="60" selected>60 min</option>
+              <option value="90">90 min</option>
+              <option value="150">2 h 30</option>
+              <option value="240">4 h</option>
+            </select>
+          </label>
+          <label>
+            Fatigue ressentie
+            <select name="fatigue">
+              <option value="low">Faible</option>
+              <option value="medium" selected>Moyenne</option>
+              <option value="high">Élevée</option>
+            </select>
+          </label>
+          <label>
+            Jambes
+            <select name="legs">
+              <option value="fresh">Fraîches</option>
+              <option value="normal" selected>Normales</option>
+              <option value="heavy">Lourdes</option>
+            </select>
+          </label>
+          <label>
+            Météo / terrain
+            <select name="terrain">
+              <option value="road">Route roulante</option>
+              <option value="mixed">Mixte / vent</option>
+              <option value="indoor">Intérieur / home trainer</option>
+            </select>
+          </label>
+          <label>
+            Priorité du moment
+            <select name="focus">
+              <option value="endurance" selected>Endurance</option>
+              <option value="tempo">Tempo</option>
+              <option value="recovery">Récupération</option>
+              <option value="strength">Force / vélocité</option>
+            </select>
+          </label>
+          <button type="submit" class="primary-btn">Générer ma séance</button>
+        </form>
+
+        <div id="session-output" class="output-card">
+          <h3>Séance recommandée</h3>
+          <p>Choisis tes paramètres puis génère une séance.</p>
+        </div>
+
+        <div id="session-save" class="session-save hidden">
+          <h4>Noter cette séance</h4>
+          <div class="save-grid">
+            <label>
+              Satisfaction
+              <div id="star-rating" class="star-rating">
+                <button type="button" aria-label="1 étoile">★</button>
+                <button type="button" aria-label="2 étoiles">★</button>
+                <button type="button" aria-label="3 étoiles">★</button>
+                <button type="button" aria-label="4 étoiles">★</button>
+                <button type="button" aria-label="5 étoiles">★</button>
+              </div>
+            </label>
+            <label>
+              RPE ressenti
+              <select id="rpe-felt">
+                <option value="">— Non renseigné</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6</option>
+                <option>7</option>
+                <option>8</option>
+                <option>9</option>
+                <option>10</option>
+              </select>
+            </label>
+            <label class="full-width">
+              Note libre
+              <input type="text" id="session-note" placeholder="Comment tu t'es senti, ce qui a bien marché…">
+            </label>
+            <button type="button" id="save-session-btn" class="primary-btn">Enregistrer la séance</button>
+          </div>
+        </div>
+      </article>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Historique</p>
+            <h2>Mes séances</h2>
+          </div>
+          <div id="history-stats" class="history-stats"></div>
+        </div>
+        <div id="session-history"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app-nav.js"></script>
+  <script src="session-log.js"></script>
+  <script src="session-gen.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(console.error);
+    }
+  </script>
+</body>
+</html>
